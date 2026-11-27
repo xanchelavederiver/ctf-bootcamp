@@ -1,64 +1,76 @@
 # Лекции
 
-Слайды пишутся в Markdown ([Marp](https://marp.app/)) и собираются в PDF и PPTX.
+Слайды пишутся в [Slidev Markdown](https://sli.dev/) и собираются в HTML, PDF и PPTX.
 
 ```
 project/lectures/
-├── _template/slides.md      образец колоды со всеми типами слайдов
+├── _template/slides.md      образец колоды и Vue-компонентов
 ├── <NN-имя>/
 │   ├── slides.md            слайды лекции
-│   └── assets/              изображения и прочие материалы лекции
-├── theme/ctf-academic.css   тема оформления
-└── scripts/build.mjs        сборка
+│   └── assets/              изображения, транскрипты и исходники лекции
+├── theme/                   оформление и общие Vue-компоненты
+└── scripts/build.mjs        сборка и экспорт
 ```
 
 ## Сборка
 
-Требуются Node.js 20+ и Chrome или Chromium. Команды выполняются из корня репозитория:
+Требуется Node.js 20.19+. Команды выполняются из корня репозитория:
 
 ```sh
-make setup                        # один раз: установить зависимости
+make setup                        # один раз: зависимости и Chromium
 make lecture-new LECTURE=01-intro # новая лекция из образца
-make lectures                     # все лекции: PDF и PPTX
-make lectures LECTURE=01-intro    # одна лекция
+make lectures                     # все лекции: HTML, PDF и PPTX
+make lectures LECTURE=01-intro    # одна лекция во всех форматах
+make lectures-html LECTURE=01-intro
 make lectures-pdf LECTURE=01-intro
+make lectures-pptx LECTURE=01-intro
 make lecture-dev LECTURE=01-intro # предпросмотр с автообновлением
 make lectures LECTURE=_template   # собрать образец
 ```
 
-Результат — `public/lectures/<id>.pdf` и `<id>.pptx` (каталог `public/` в Git не входит).
-Шрифты Inter и JetBrains Mono встраиваются при сборке, сеть не нужна.
+Для предпросмотра на другом адресе или порту задайте `HOST` и `PORT`:
 
-`PDF_NOTES=0 make lectures-pdf LECTURE=<id>` собирает PDF без заметок докладчика —
-такой вариант уходит студентам (его же кладёт `make lecture-export`).
+```sh
+make lecture-dev LECTURE=01-intro HOST=0.0.0.0 PORT=3031
+```
 
-Браузер ищется автоматически (системный Chrome/Chromium, затем Chromium из кэша
-Playwright); путь можно задать явно: `CHROME_PATH=/path/to/chrome make lectures`.
+Результат:
 
-### О формате PPTX
+- `public/lectures/<id>/index.html` — размещаемая версия со встроенными заметками
+  докладчика и режимом презентера;
+- `public/lectures/<id>.pdf` — PDF с оглавлением;
+- `public/lectures/<id>.pptx` — каждый слайд как изображение.
 
-По умолчанию каждый слайд PPTX — изображение, в точности совпадающее с PDF; заметки
-докладчика сохраняются. Такой файл открывается и показывается в PowerPoint, Keynote
-и LibreOffice, но текст слайдов в нём не редактируется — правки вносятся в `slides.md`.
-Редактируемый PPTX (экспериментальный режим Marp, нужен установленный LibreOffice,
-оформление переносится приблизительно): `PPTX_EDITABLE=1 make lectures-pptx`.
+Каталог `public/` в Git не входит. PDF и PPTX не содержат заметок докладчика;
+студенческий PDF собирает и `make lecture-export`. Шрифты Inter и JetBrains Mono
+подключаются локально, сеть во время сборки не нужна.
+
+Chromium устанавливается через Playwright командой `make setup`. Системный браузер
+выбирается автоматически, если найден; путь можно задать явно:
+`CHROME_PATH=/path/to/chrome make lectures`.
 
 ## Оформление слайдов
 
-Все приёмы показаны в `_template/slides.md`. Слайды — краткие: один тезис на слайд, без
-титулов разделов и слайда «План». Кратко:
+Все приёмы показаны в `_template/slides.md`. Слайды — краткие: один тезис на слайд,
+без титулов разделов и слайда «План». Кратко:
 
 | Приём | Запись |
 |---|---|
 | Разделитель слайдов | строка `---` |
-| Тип слайда | `<!-- _class: title \| sources \| dense -->` |
+| Титульный слайд | `layout: cover` в первом frontmatter |
+| Источники / плотный слайд | `class: sources` / `class: dense` во frontmatter слайда |
 | Ссылка на слайде | `[название](https://example.org)` — кликабельна в PDF |
 | Ссылка в «Источниках» | `<https://example.org>` — URL показан полностью |
 | Заметки докладчика | HTML-комментарий в конце слайда |
-| Транскрипт терминала | блок кода `console` |
+| Транскрипт терминала | блок кода `console` или `<TerminalCapture>` |
 | Две колонки | `<div class="cols">` с двумя вложенными `<div>` (варианты `c-2-3`, `c-3-2`) |
 | Примечание / ограничение | `<div class="note">`, `<div class="warn">` |
 | Определение, ключевой тезис | цитата `>` |
 
-Текст, не поместившийся на слайде, обрезается без предупреждения — после правок
-просматривайте собранный PDF.
+В `theme/components/` доступны `TerminalCapture`, `CodeSnippet`, `BlockFlow`,
+`FieldRecord`, `Timeline`, `InfoCard`, `Refs` и другие компоненты, перенесённые из
+проекта `ossec-course`. Их применение описано в [`theme/README.md`](theme/README.md),
+а основные примеры включены в шаблон лекции.
+
+Текст, не поместившийся на слайде, может быть обрезан без предупреждения — после
+правок просматривайте собранный PDF.

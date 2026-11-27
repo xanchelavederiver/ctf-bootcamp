@@ -1,14 +1,21 @@
 ---
-marp: true
-theme: ctf-academic
-lang: ru
-paginate: true
+theme: default
+addons: [./theme]
 title: Название лекции
 author: Мини-курс «Введение в CTF»
+htmlAttrs:
+  lang: ru
+layout: cover
+colorSchema: light
+canvasWidth: 1280
+aspectRatio: 16/9
+transition: slide-left
+selectable: true
+fonts:
+  sans: Inter
+  mono: JetBrains Mono
+  provider: none
 ---
-
-<!-- _class: title -->
-<!-- _paginate: false -->
 
 # Лекция N
 
@@ -19,8 +26,7 @@ author: Мини-курс «Введение в CTF»
 
 <!--
 Образец колоды: показывает все типовые слайды и приёмы оформления.
-Текст в таких комментариях (кроме директив с «_») попадает в заметки докладчика
-PPTX и в аннотации PDF. Здесь уместны развёрнутые пояснения, переходы между
+Текст в HTML-комментариях попадает в заметки докладчика в режиме презентера. Здесь уместны развёрнутые пояснения, переходы между
 слайдами и ответы на ожидаемые вопросы.
 -->
 
@@ -112,6 +118,66 @@ io.sendline(b"A" * 40)   # (2)
 
 ---
 
+# Терминал и исходный код поддерживают выноски
+
+<div class="cols">
+<div>
+
+<TerminalCapture content="$ docker compose up&#10;web-1  | Listening at: http://0.0.0.0:8001" title="терминал" fontSize="15px">
+  <TCallout :line="2" :col="1" :span="5" :n="1" />
+</TerminalCapture>
+
+<span class="co-ball">1</span> Строку и диапазон ячеек задаёт `TCallout`.
+
+</div>
+<div>
+
+<CodeSnippet :code="'char buf[32];\ngets(buf);'" title="task.c" fontSize="15px" padBottom="2.5em">
+  <TCallout :line="2" :col="1" :span="4" label="небезопасный ввод" side="bottom" />
+</CodeSnippet>
+
+`CodeSnippet` читает файл из `assets/snippets/` или принимает код через `code`.
+
+</div>
+</div>
+
+---
+
+# Схемы и карточки собираются Vue-компонентами
+
+<BlockFlow
+  :blocks="[
+    { head: 'Участник', sub: 'нашёл уязвимость' },
+    { head: 'Задание CTF', fill: 'dark', sub: 'разрешённая цель' },
+    { head: 'Флаг', fill: 'accent', q: 'BootCTF{...}' },
+  ]"
+  :arrows="['запрос', 'доказательство']"
+  size="0.9em"
+/>
+
+<div class="cols mt-6">
+<div>
+
+<InfoCard icon="info" head="InfoCard">
+
+Карточка с иконкой, заголовком и Markdown в основном слоте.
+
+</InfoCard>
+
+</div>
+<div>
+
+<InfoCard icon="warning" head="Ограничение" fill="amber">
+
+Все атаки выполняются только на учебных и собственных стендах.
+
+</InfoCard>
+
+</div>
+</div>
+
+---
+
 # Выводы лекции сводятся к одному центральному утверждению
 
 - первый вывод, непосредственно следующий из раздела 1;
@@ -119,8 +185,8 @@ io.sendline(b"A" * 40)   # (2)
 - что из изложенного потребуется в практических заданиях курса.
 
 ---
-
-<!-- _class: sources -->
+class: sources
+---
 
 # Источники
 

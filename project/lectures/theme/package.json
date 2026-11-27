@@ -1,0 +1,7 @@
+{
+  "name": "slidev-addon-ctf-theme",
+  "private": true,
+  "engines": {
+    "slidev": "^52.0.0"
+  }
+}

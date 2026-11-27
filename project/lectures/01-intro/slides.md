@@ -1,14 +1,21 @@
 ---
-marp: true
-theme: ctf-academic
-lang: ru
-paginate: true
+theme: default
+addons: [./theme]
 title: Введение в CTF
 author: Мини-курс «Введение в CTF»
+htmlAttrs:
+  lang: ru
+layout: cover
+colorSchema: light
+canvasWidth: 1280
+aspectRatio: 16/9
+transition: slide-left
+selectable: true
+fonts:
+  sans: Inter
+  mono: JetBrains Mono
+  provider: none
 ---
-
-<!-- _class: title -->
-<!-- _paginate: false -->
 
 # Лекция 1
 
@@ -363,8 +370,8 @@ PNG; zsteg предупреждает о лишних данных, binwalk из
 -->
 
 ---
-
-<!-- _class: sources -->
+class: sources
+---
 
 # Источники: общие материалы и площадки
 
@@ -406,8 +413,8 @@ PNG; zsteg предупреждает о лишних данных, binwalk из
 </div>
 
 ---
-
-<!-- _class: sources -->
+class: sources
+---
 
 # Источники: web, crypto, forensics и stego
 
@@ -450,8 +457,8 @@ PNG; zsteg предупреждает о лишних данных, binwalk из
 </div>
 
 ---
-
-<!-- _class: sources -->
+class: sources
+---
 
 # Источники: reverse, pwn, сообщество
 

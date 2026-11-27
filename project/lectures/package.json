@@ -2,15 +2,22 @@
   "name": "ctf-bootcamp-lectures",
   "private": true,
   "type": "module",
-  "description": "Сборка лекционных слайдов мини-курса по CTF (Marp: Markdown -> PDF, PPTX)",
+  "description": "Сборка лекционных слайдов мини-курса по CTF (Slidev: Markdown -> HTML, PDF, PPTX)",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "list": "node scripts/build.mjs --list",
-    "watch": "node scripts/build.mjs --watch"
+    "dev": "node scripts/build.mjs --serve",
+    "setup:browser": "playwright install chromium"
   },
   "devDependencies": {
     "@fontsource/inter": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",
-    "@marp-team/marp-cli": "^4.2.3"
+    "@slidev/cli": "^52.19.1",
+    "@slidev/theme-default": "^0.25.0",
+    "@vue/compiler-sfc": "^3.5.42",
+    "playwright-chromium": "^1.58.0"
   }
 }

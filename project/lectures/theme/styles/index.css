@@ -1,0 +1,778 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/400-italic.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/600.css';
+
+:root {
+  --ctf-ink: #111827;
+  --ctf-accent: #0b7285;
+  --ctf-accent-dark: #095c6b;
+  --ctf-muted: #5d6b82;
+  --ctf-surface: #f5f8fc;
+  --ctf-dark: #1e293b;
+  --ctf-tint: #eef8fa;
+  --ctf-line: #c9d3df;
+  --ctf-amber: #f0a500;
+  --ctf-amber-ink: #8a5d00;
+  --ctf-amber-tint: #fff3d6;
+  --ctf-term-bg: #171a21;
+  --ctf-term-ink: #d7dce5;
+}
+
+.slidev-layout {
+  padding: 56px 64px 72px;
+  font-family: Inter, 'Liberation Sans', 'DejaVu Sans', sans-serif;
+  font-size: 25px;
+  line-height: 1.42;
+  color: var(--ctf-ink);
+  background: #fff;
+}
+.slidev-layout h1, .slidev-layout h2, .slidev-layout h3 {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  letter-spacing: -0.01em;
+}
+.slidev-layout h1 { font-size: 1.5em; line-height: 1.2; color: var(--ctf-accent); margin-bottom: 0.7em; }
+.slidev-layout h2 { font-size: 1.15em; color: var(--ctf-accent-dark); margin: 0.6em 0 0.35em; }
+.slidev-layout h3 { font-size: 1em; color: var(--ctf-ink); margin: 0.6em 0 0.3em; }
+.slidev-layout :is(p, ul, ol, table, pre, blockquote) { margin: 0 0 0.6em; }
+.slidev-layout :is(ul, ol) { padding-left: 1.2em; }
+.slidev-layout li { margin: 0.22em 0; }
+.slidev-layout li > :is(ul, ol) { margin: 0.15em 0 0; font-size: 0.92em; }
+.slidev-layout strong { color: var(--ctf-accent-dark); font-weight: 600; }
+.slidev-layout a { color: var(--ctf-accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+.slidev-layout :is(small, .muted) { color: var(--ctf-muted); font-size: 0.8em; }
+
+.slidev-layout code {
+  font-family: 'JetBrains Mono', 'Liberation Mono', 'DejaVu Sans Mono', monospace;
+  font-variant-ligatures: none;
+}
+.slidev-layout :not(pre) > code {
+  font-size: 0.86em;
+  background: #eef2f6;
+  color: #0f3d47;
+  border-radius: 4px;
+  padding: 0.08em 0.3em;
+}
+.slidev-layout .slidev-code { font-size: 0.72em; line-height: 1.5; border-radius: 8px; }
+.slidev-layout pre {
+  padding: 0.75em 1em;
+  border-radius: 8px;
+  border: 1px solid var(--ctf-line);
+  background: var(--ctf-surface);
+}
+.slidev-layout pre code { background: none; color: inherit; padding: 0; font-size: 1em; }
+.slidev-layout pre:has(code.language-console),
+.slidev-layout pre:has(code.language-shell-session) {
+  background: var(--ctf-term-bg);
+  border-color: var(--ctf-term-bg);
+  color: var(--ctf-term-ink);
+  box-shadow: 0 2px 10px rgba(16, 24, 40, 0.25);
+}
+.slidev-layout pre:has(code.language-console) :is(code, span),
+.slidev-layout pre:has(code.language-shell-session) :is(code, span) {
+  color: var(--ctf-term-ink) !important;
+}
+
+.slidev-layout table { font-size: 0.82em; border-collapse: collapse; width: 100%; display: table; }
+.slidev-layout table tr :is(th, td) { border: 0; border-bottom: 1px solid var(--ctf-line); padding: 0.4em 0.7em; text-align: left; background: none; }
+.slidev-layout table thead tr th { color: var(--ctf-accent-dark); border-bottom: 2px solid var(--ctf-accent); font-weight: 600; }
+.slidev-layout :is(tr, tr:nth-child(2n)) { background: none; border: 0; }
+.slidev-layout table tr:nth-child(2n) td { background: var(--ctf-surface); }
+
+.slidev-layout blockquote {
+  border-left: 4px solid var(--ctf-accent);
+  background: var(--ctf-tint);
+  color: var(--ctf-ink);
+  padding: 0.6em 0.9em;
+  border-radius: 0 8px 8px 0;
+}
+.slidev-layout blockquote > :last-child { margin-bottom: 0; }
+.slidev-layout :is(.note, .warn) {
+  border-radius: 8px;
+  padding: 0.6em 0.9em;
+  margin: 0 0 0.6em;
+  font-size: 0.9em;
+}
+.slidev-layout .note { background: var(--ctf-surface); border: 1px solid var(--ctf-line); }
+.slidev-layout .warn { background: var(--ctf-amber-tint); border: 1px solid var(--ctf-amber); color: #4d3500; }
+.slidev-layout .warn strong { color: var(--ctf-amber-ink); }
+.slidev-layout :is(.note, .warn) > :last-child { margin-bottom: 0; }
+
+.slidev-layout .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; align-items: start; margin: 0 0 0.6em; }
+.slidev-layout .cols.c-2-3 { grid-template-columns: 2fr 3fr; }
+.slidev-layout .cols.c-3-2 { grid-template-columns: 3fr 2fr; }
+.slidev-layout .cols > div > :last-child { margin-bottom: 0; }
+.slidev-layout img { max-width: 100%; }
+.slidev-layout p:has(> img:only-child) { text-align: center; }
+
+.slidev-layout.cover {
+  place-content: center normal;
+  background: linear-gradient(135deg, #eef8fa, #f8faff);
+  padding-left: 96px;
+  border-left: 16px solid var(--ctf-accent);
+}
+.slidev-layout.cover h1 { font-size: 2.2em; max-width: 85%; margin-bottom: 0.25em; }
+.slidev-layout.cover h2 { font-size: 1.25em; color: var(--ctf-ink); font-weight: 500; margin: 0 0 1.2em; }
+.slidev-layout.cover p { color: var(--ctf-muted); margin: 0.1em 0; font-size: 0.85em; }
+
+.slidev-layout.sources ol { font-size: 0.72em; line-height: 1.4; padding-left: 2em; }
+.slidev-layout.sources ol > li { margin: 0.35em 0; }
+.slidev-layout.sources ol > li::marker { content: '[' counter(list-item) ']  '; color: var(--ctf-accent-dark); }
+.slidev-layout.sources ul { font-size: 0.66em; line-height: 1.35; padding-left: 1.1em; }
+.slidev-layout.sources ul > li { margin: 0.25em 0; }
+.slidev-layout.sources p { font-size: 0.8em; margin-bottom: 0.3em; }
+.slidev-layout.sources a { word-break: break-all; }
+.slidev-layout.dense { font-size: 21px; }
+
+/* ---------------------------------------------------------------------------
+ * TerminalCapture: captured demo transcripts with the standard bash palette.
+ * The dark background is intentional and theme-independent: the slides show
+ * real terminal output, so it keeps the look of the demo VM console.
+ * ------------------------------------------------------------------------- */
+.terminal-capture {
+  --tc-lh: 1.5em;
+  --tc-pad-x: 0.9em;
+  --tc-pad-y: 0.5em;
+  --tc-callout: #ffa94d;
+  /* rem: the transcript size must not drift with the slide's base text size. */
+  font-size: 0.55rem;
+  margin: 0.6em 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #171a21;
+  box-shadow: 0 2px 10px rgba(16, 24, 40, 0.25);
+  text-align: left;
+}
+.tc-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.45em 0.9em;
+  background: #232733;
+  color: #aeb6c4;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.95em;
+}
+.tc-dot { width: 0.7em; height: 0.7em; border-radius: 50%; flex: none; }
+.tc-dot-r { background: #fc625d; }
+.tc-dot-y { background: #fdbc40; }
+.tc-dot-g { background: #34c749; }
+.tc-title { margin-left: 0.4em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tc-body { overflow: auto; }
+.tc-inner { position: relative; width: max-content; min-width: 100%; }
+.tc-pre {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  /* Ligatures would merge "->" into one glyph and break monospace cell maths. */
+  font-variant-ligatures: none;
+  color: #e6e6e6;
+  line-height: var(--tc-lh);
+  padding: var(--tc-pad-y) var(--tc-pad-x) 0.6em var(--tc-pad-x);
+  white-space: pre;
+}
+.tc-wrap .tc-pre { white-space: pre-wrap; }
+.tc-wrap .tc-inner { width: auto; }
+.tc-line { display: block; min-height: var(--tc-lh); }
+.tc-line.tc-hl { background: rgba(255, 214, 102, 0.14); box-shadow: inset 2px 0 0 #ffd666; }
+.tc-num {
+  display: inline-block;
+  width: 2ch;
+  margin-right: 1ch;
+  text-align: right;
+  color: #5d6b82;
+  user-select: none;
+}
+.tc-overlay {
+  position: absolute;
+  inset: 0;
+  padding: var(--tc-pad-y) var(--tc-pad-x) 0.6em var(--tc-pad-x);
+  pointer-events: none;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  line-height: var(--tc-lh);
+}
+
+/* Plain-transcript colorization: a standard bash session look */
+.tc-prompt-u { color: #a5e075; font-weight: 700; }
+.tc-prompt-r { color: #ff7a85; font-weight: 700; }
+.tc-cmd { color: #f2f4f8; font-weight: 600; }
+.tc-note { color: #6c7686; font-style: italic; }
+
+/* Text attributes */
+.tc-b { font-weight: 700; }
+.tc-dim { opacity: 0.6; }
+.tc-i { font-style: italic; }
+.tc-u { text-decoration: underline; }
+.tc-inv { background: #e6e6e6; color: #171a21; }
+
+/* Standard 16-colour bash palette (xterm-like) */
+.tc-f0 { color: #3b4252; }   .tc-g0 { background: #3b4252; }
+.tc-f1 { color: #e05561; }   .tc-g1 { background: #e05561; }
+.tc-f2 { color: #8cc265; }   .tc-g2 { background: #8cc265; }
+.tc-f3 { color: #d1a458; }   .tc-g3 { background: #d1a458; }
+.tc-f4 { color: #4aa5f0; }   .tc-g4 { background: #4aa5f0; }
+.tc-f5 { color: #c162de; }   .tc-g5 { background: #c162de; }
+.tc-f6 { color: #42b3c2; }   .tc-g6 { background: #42b3c2; }
+.tc-f7 { color: #d7dae0; }   .tc-g7 { background: #d7dae0; }
+.tc-f8 { color: #6c7686; }   .tc-g8 { background: #6c7686; }
+.tc-f9 { color: #ff7a85; }   .tc-g9 { background: #ff7a85; }
+.tc-f10 { color: #a5e075; }  .tc-g10 { background: #a5e075; }
+.tc-f11 { color: #f0c674; }  .tc-g11 { background: #f0c674; }
+.tc-f12 { color: #6cb6ff; }  .tc-g12 { background: #6cb6ff; }
+.tc-f13 { color: #de8ff0; }  .tc-g13 { background: #de8ff0; }
+.tc-f14 { color: #66d9e8; }  .tc-g14 { background: #66d9e8; }
+.tc-f15 { color: #ffffff; }  .tc-g15 { background: #ffffff; }
+
+/* ---------------------------------------------------------------------------
+ * CodeSnippet: source-code excerpts (kernel, libc, demo sources) with original
+ * line numbering, «⋯» skip rows and the same callout machinery as the
+ * terminal (shares the tc-body/tc-pre/tc-line/tc-overlay chassis and the
+ * --tc-* geometry variables TCallout positions against).
+ * ------------------------------------------------------------------------- */
+.code-snippet {
+  --tc-lh: 1.5em;
+  --tc-pad-x: 0.9em;
+  --tc-pad-y: 0.5em;
+  --tc-callout: #ffa94d;
+  /* rem: the code size must not drift with the slide's base text size. */
+  font-size: 0.55rem;
+  margin: 0.6em 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #171a21;
+  box-shadow: 0 2px 10px rgba(16, 24, 40, 0.25);
+  text-align: left;
+}
+.cs-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.45em 0.9em;
+  background: #232733;
+  color: #aeb6c4;
+  font-size: 0.95em;
+}
+.cs-glyph {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 600;
+  color: #6cb6ff;
+  letter-spacing: -0.08em;
+  flex: none;
+}
+.cs-title {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cs-tag { margin-left: auto; color: #6c7686; font-family: Inter, system-ui, sans-serif; }
+.code-snippet .tc-pre { color: #dde3ec; }
+.cs-num {
+  display: inline-block;
+  margin-right: 2ch;
+  text-align: right;
+  color: #4f5b70;
+  user-select: none;
+}
+.cs-ellipsis { color: #6c7686; letter-spacing: 0.15em; }
+.cs-skip { opacity: 0.85; }
+
+/* C-family token palette (One-Dark-ish, tuned to the bash palette above) */
+.cs-kw { color: #c678dd; }
+.cs-type { color: #e5c07b; }
+.cs-fn { color: #61afef; }
+.cs-str { color: #98c379; }
+.cs-numlit { color: #d19a66; }
+.cs-const { color: #d19a66; }
+.cs-com { color: #7f8ea3; font-style: italic; }
+.cs-pre { color: #56b6c2; }
+
+/* ---------------------------------------------------------------------------
+ * TCallout: positioned annotations over a TerminalCapture.
+ * ------------------------------------------------------------------------- */
+.t-callout { position: absolute; pointer-events: none; }
+.t-callout-box {
+  /* A single border: no outer box-shadow, or the marker reads as two frames. */
+  border: 2px solid var(--tcc);
+  border-radius: 4px;
+  /* Outset so the border sits beside the first/last character, not on it. */
+  box-sizing: content-box;
+  padding: 0 2px;
+  /* Centre the frame on the annotated cells: -4px compensates the left
+   * padding+border, the Y term centres the thinner box (height is set by
+   * TCallout as rows*lh - 0.3em) inside the covered line boxes. */
+  transform: translate(-4px, calc(0.15em - 2px));
+}
+.t-callout-underline .t-callout-box {
+  border-width: 0 0 2px 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.t-callout-badge .t-callout-box {
+  width: 0.55em !important;
+  height: 0.55em !important;
+  margin-top: 0.45em;
+  border-radius: 50%;
+  background: var(--tcc);
+  border: none;
+}
+.t-callout-label {
+  position: absolute;
+  width: max-content;
+  max-width: 34ch;
+  padding: 0.15em 0.55em;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.92em;
+  line-height: 1.3;
+  white-space: normal;
+  color: #f4f6f9;
+  background: rgba(23, 26, 33, 0.92);
+  border: 1px solid var(--tcc);
+  border-radius: 5px;
+}
+.t-callout-label:empty { display: none; }
+.t-callout-right .t-callout-label { left: calc(100% + 0.8em); top: 50%; transform: translateY(-50%); }
+.t-callout-left  .t-callout-label { right: calc(100% + 0.8em); top: 50%; transform: translateY(-50%); }
+.t-callout-top    .t-callout-label { bottom: calc(100% + 0.5em); left: 0; }
+.t-callout-bottom .t-callout-label { top: calc(100% + 0.5em); left: 0; }
+
+/* Short connector between box and label */
+.t-callout-right .t-callout-label::before,
+.t-callout-left .t-callout-label::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 0.7em;
+  border-top: 2px solid var(--tcc);
+}
+.t-callout-right .t-callout-label::before { right: 100%; }
+.t-callout-left .t-callout-label::before { left: 100%; }
+.t-callout-top .t-callout-label::after,
+.t-callout-bottom .t-callout-label::before {
+  content: '';
+  position: absolute;
+  left: 1em;
+  height: 0.45em;
+  border-left: 2px solid var(--tcc);
+}
+.t-callout-top .t-callout-label::after { top: 100%; }
+.t-callout-bottom .t-callout-label::before { bottom: 100%; }
+
+/* ---------------------------------------------------------------------------
+ * BlockFlow: horizontal block-and-arrow schemes.
+ * ------------------------------------------------------------------------- */
+.block-flow {
+  display: flex;
+  align-items: stretch;
+  margin: 0.5em 0;
+  text-align: center;
+}
+.bf-block {
+  flex: 1.4;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.5em 0.6em;
+  border-radius: 8px;
+  background: var(--ctf-tint);
+  border: 1px solid var(--ctf-line);
+}
+.bf-fill-dark { background: var(--ctf-dark); border-color: var(--ctf-dark); color: #f1f5f9; }
+.bf-fill-dark .bf-head { color: #f8fafc; }
+.bf-fill-dark .bf-sub { color: #cbd5e1; }
+.bf-fill-dark .bf-q { color: #fbc84a; }
+.bf-fill-accent { background: #e4f1f4; border-color: rgba(11, 114, 133, 0.45); }
+.bf-fill-amber { background: var(--ctf-amber-tint); border-color: var(--ctf-amber); }
+.bf-fill-green { background: #e2f2ea; border-color: rgba(46, 125, 91, 0.5); }
+.bf-fill-red { background: #fbe7e4; border-color: rgba(178, 58, 46, 0.5); }
+.bf-head { font-weight: 700; color: var(--ctf-ink); line-height: 1.25; }
+.bf-head.bf-mono { font-family: 'JetBrains Mono', monospace; }
+.bf-q { font-weight: 700; color: var(--ctf-amber-ink); font-size: 0.9em; margin-top: 0.1em; }
+.bf-sub { font-size: 0.8em; color: var(--ctf-muted); line-height: 1.3; margin-top: 0.15em; white-space: pre-line; }
+.bf-arrow {
+  --bf-arrow: #7c8aa0;
+  flex: 0.55 0 2.2em;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 0 0.3em;
+}
+.bf-arrow-line { flex: 1; border-top: 2.5px solid var(--bf-arrow); }
+.bf-arrow-tip {
+  width: 0;
+  height: 0;
+  border-top: 0.33em solid transparent;
+  border-bottom: 0.33em solid transparent;
+  border-left: 0.55em solid var(--bf-arrow);
+}
+.bf-arrow-label {
+  position: absolute;
+  bottom: calc(50% + 0.5em);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.72em;
+  color: var(--ctf-muted);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+ * FieldRecord: a record split into numbered field boxes with a legend.
+ * ------------------------------------------------------------------------- */
+.field-record { margin: 0.5em 0; }
+.fr-row {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+.fr-cell { display: flex; flex-direction: column; align-items: center; flex: none; }
+.fr-num {
+  width: 1.55em;
+  height: 1.55em;
+  border-radius: 50%;
+  background: var(--ctf-dark);
+  color: #fff;
+  font-size: 0.68em;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.35em;
+  flex: none;
+}
+.fr-num.fr-hot { background: var(--ctf-amber); color: var(--ctf-ink); }
+.fr-num.fr-ghost { visibility: hidden; }
+.fr-box {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  color: var(--ctf-ink);
+  background: var(--ctf-tint);
+  border: 1px solid var(--ctf-line);
+  border-radius: 6px;
+  padding: 0.16em 0.4em;
+  white-space: nowrap;
+}
+.fr-box.fr-hot-box { background: var(--ctf-amber-tint); border-color: var(--ctf-amber); }
+.fr-box.fr-empty { border-style: dashed; min-width: 1.6ch; }
+.fr-sep {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  color: var(--ctf-muted);
+  padding: 0.16em 0.22em;
+}
+.fr-under {
+  font-size: 0.68em;
+  color: var(--ctf-muted);
+  text-align: center;
+  margin-top: 0.3em;
+  line-height: 1.25;
+  max-width: 18ch;
+}
+.fr-under code { font-size: 0.95em; }
+.fr-legend {
+  display: grid;
+  margin-top: 0.8em;
+  column-gap: 1.4em;
+  row-gap: 0.3em;
+}
+.fr-leg-item { display: flex; align-items: flex-start; gap: 0.5em; min-width: 0; }
+.fr-leg-item .fr-num { margin-bottom: 0; margin-top: 0.15em; }
+.fr-leg-text { line-height: 1.3; }
+
+/* ---------------------------------------------------------------------------
+ * Timeline: horizontal axis, entries alternate above and below.
+ * ------------------------------------------------------------------------- */
+.timeline { position: relative; display: flex; margin: 0.5em 0; }
+.tl-axis {
+  position: absolute;
+  left: 0.2em;
+  right: 0.2em;
+  top: 50%;
+  border-top: 3px solid var(--ctf-line);
+}
+.tl-item { flex: 1; position: relative; min-width: 0; }
+.tl-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.8em;
+  height: 0.8em;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--ctf-dark);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1.5px var(--ctf-line);
+  z-index: 1;
+}
+.tl-dot.tl-hot { background: var(--ctf-amber); }
+.tl-conn { position: absolute; left: 50%; width: 0; border-left: 1.5px solid var(--ctf-line); }
+.tl-up .tl-conn { bottom: calc(50% + 0.5em); height: 0.8em; }
+.tl-down .tl-conn { top: calc(50% + 0.5em); height: 0.8em; }
+.tl-card {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160%;
+  text-align: center;
+}
+.tl-up .tl-card { bottom: calc(50% + 1.4em); }
+.tl-down .tl-card { top: calc(50% + 1.4em); }
+.tl-year { font-weight: 700; color: var(--ctf-ink); font-size: 1.05em; }
+.tl-year-hot { color: var(--ctf-amber-ink); }
+.tl-head { font-weight: 600; font-size: 0.82em; color: var(--ctf-ink); line-height: 1.25; }
+.tl-text { font-size: 0.7em; color: var(--ctf-muted); line-height: 1.3; margin-top: 0.1em; }
+
+/* ---------------------------------------------------------------------------
+ * HistoryNote: the one style for historical asides.
+ * ------------------------------------------------------------------------- */
+.history-note {
+  border: 1.5px dashed var(--ctf-line);
+  background: var(--ctf-tint);
+  border-radius: 8px;
+  padding: 0.55em 0.9em;
+  margin: 0.6em 0;
+}
+.hn-label {
+  font-size: 0.62em;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ctf-amber-ink);
+  margin-bottom: 0.25em;
+}
+.hn-body { font-size: 0.85em; line-height: 1.45; }
+
+/* ---------------------------------------------------------------------------
+ * Numbered callout balls (asciidoctor style): inside TerminalCapture via
+ * <TCallout :n="1" …> and inline in legend text via <span class="co-ball">1</span>.
+ * ------------------------------------------------------------------------- */
+.co-ball {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.45em;
+  height: 1.45em;
+  border-radius: 50%;
+  background: var(--ctf-amber);
+  color: #1e2433;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.82em;
+  font-weight: 700;
+  line-height: 1;
+  /* Inline (legend) use: keep the digit on the optical middle of the text
+   * line that follows — -0.25em sat the ball visibly too low. */
+  vertical-align: -0.12em;
+  user-select: none;
+  /* The ball is taller than a tight legend line; without a stacking context
+   * the background of a <code> on the next line paints over its bottom. */
+  position: relative;
+  z-index: 1;
+}
+.t-callout-num .co-ball { font-size: 0.95em; margin-top: 0.06em; }
+
+/* Numbered step callout (screenshot-annotation convention): with `span`,
+ * a rounded rectangle localizes the region and the number badge sits on one
+ * of its corners — top-right by default, auto-flipped to bottom-right when a
+ * neighbouring box on the line above is in the way (see TCallout `badge`
+ * prop for manual placement). Box and ball share the amber accent. */
+.t-callout-num .t-callout-box { border-color: var(--ctf-amber); }
+.t-callout-num .co-ball-tag {
+  position: absolute;
+  margin-top: 0;
+}
+.t-callout-num .co-ball-tag-tr { top: -0.45em; left: calc(100% - 0.72em); }
+.t-callout-num .co-ball-tag-br { bottom: -0.45em; left: calc(100% - 0.72em); }
+.t-callout-num .co-ball-tag-tl { top: -0.45em; right: calc(100% - 0.72em); }
+.t-callout-num .co-ball-tag-bl { bottom: -0.45em; right: calc(100% - 0.72em); }
+
+/* ---------------------------------------------------------------------------
+ * Slide furniture: page number (theme slide-bottom) and the per-slide
+ * references footer «Источники: [n], …» (Refs component).
+ * ------------------------------------------------------------------------- */
+.slide-pageno {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.55rem;
+  font-size: 11px;
+  color: var(--ctf-muted);
+  font-family: Inter, system-ui, sans-serif;
+}
+.slide-refs {
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0.55rem;
+  width: max-content;
+  max-width: 70%;
+  font-size: 10.5px;
+  line-height: 1.2;
+  color: var(--ctf-muted);
+}
+/* Slidev's invisible hover nav controls own the bottom-left corner and would
+ * swallow clicks on the [n] links; move the floating menu to the upper right
+ * corner, clear of the refs footer (bottom-left) and the slide number
+ * (bottom-right). It still appears on hover only. */
+#app .absolute.bottom-0.left-0[class~='hover:opacity-100'] {
+  bottom: auto;
+  top: 0;
+  left: auto;
+  right: 0;
+}
+.slide-refs .sr-label { margin-right: 0.2em; }
+.slide-refs .sr-link {
+  margin-left: 0.3em;
+  color: var(--ctf-muted);
+  border-bottom: none !important;
+  cursor: pointer;
+}
+.slide-refs .sr-link:hover { color: var(--ctf-accent); }
+/* SrcRef: the demo/source pointer. Pinned to the bottom of the content area —
+ * the slide's last line, left-aligned with the content and clear of the footer
+ * that carries «Источники: …» and the slide number. `--slide-pad-x` mirrors the
+ * horizontal padding of Slidev's default layout, so the line starts exactly
+ * where the slide's own content starts. */
+.slidev-layout { --slide-pad-x: 56px; }
+.slide-srcref {
+  position: absolute;
+  left: var(--slide-pad-x);
+  right: var(--slide-pad-x);
+  bottom: 2rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  opacity: 0.7;
+}
+
+/* ---------------------------------------------------------------------------
+ * Man: a man-page mention that links to the page, keeping the inline-code look.
+ * ------------------------------------------------------------------------- */
+.man-link { border-bottom: none !important; }
+.man-link code { border-bottom: 1px dotted var(--ctf-muted); }
+.man-link:hover code { color: var(--ctf-accent); border-bottom-color: var(--ctf-accent); }
+
+/* ---------------------------------------------------------------------------
+ * MitreAttack: a MITRE ATT&CK technique mention that links to the technique
+ * page, keeping the bold-text look of the plain mention (cf. Man above).
+ * ------------------------------------------------------------------------- */
+.attack-link { border-bottom: none !important; color: inherit !important; }
+.attack-link b { border-bottom: 1px dotted var(--ctf-muted); }
+.attack-link:hover b { color: var(--ctf-accent); border-bottom-color: var(--ctf-accent); }
+
+/* ---------------------------------------------------------------------------
+ * Rfc / Cve: RFC and CVE mentions that link to the RFC Editor / CVE Program
+ * record, keeping the plain-text look of the mention (cf. Man above).
+ * ------------------------------------------------------------------------- */
+.rfc-link, .cve-link {
+  color: inherit !important;
+  border-bottom: 1px dotted var(--ctf-muted) !important;
+}
+.rfc-link:hover, .cve-link:hover {
+  color: var(--ctf-accent) !important;
+  border-bottom-color: var(--ctf-accent) !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * SectionTOC: subsection list on a section title slide; the upcoming
+ * subsection is highlighted, the rest are greyed out.
+ * ------------------------------------------------------------------------- */
+.section-toc { margin: 1.6em auto 0; width: max-content; max-width: 100%; }
+/* Centre the title and TOC as one block, without leaving the lower half empty. */
+.slidev-layout.section > div:has(.section-toc) { margin-top: auto; margin-bottom: auto; }
+.section-toc .st-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8em;
+  margin: 0.55em 0;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+.section-toc .st-num {
+  font-weight: 700;
+  min-width: 2em;
+  text-align: right;
+  /* Proportional digits make «2.1» narrower than «2.2» — it reads as smaller. */
+  font-variant-numeric: tabular-nums;
+}
+.section-toc .st-current { color: var(--ctf-ink); }
+.section-toc .st-current .st-num { color: var(--ctf-amber-ink); }
+.section-toc .st-current .st-text { font-weight: 600; }
+.section-toc .st-dim { opacity: 0.35; }
+
+/* ---------------------------------------------------------------------------
+ * InfoCard: tinted card with a round dark icon badge and inline heading
+ * (ported from the dpo deck's K.card).
+ * ------------------------------------------------------------------------- */
+.info-card {
+  border-radius: 8px;
+  padding: 0.65em 0.85em;
+  background: var(--ctf-tint);
+  border: 1px solid var(--ctf-line);
+}
+.info-card.ic-amber { background: var(--ctf-amber-tint); border-color: var(--ctf-amber); }
+.info-card.ic-blue { background: #e8f1fb; border-color: rgba(74, 125, 189, 0.45); }
+.ic-head-row { display: flex; align-items: center; gap: 0.55em; }
+.ic-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: var(--ctf-dark);
+  color: #fbc84a;
+  flex: none;
+}
+.ic-icon svg { width: 0.95em; height: 0.95em; }
+.ic-head { font-weight: 700; color: var(--ctf-ink); }
+.ic-body { margin-top: 0.35em; line-height: 1.4; }
+.ic-body p { margin: 0.2em 0; }
+.ic-body ul { margin: 0.1em 0 0 1.1em; }
+.ic-body li { margin: 0.18em 0; }
+
+/* ---------------------------------------------------------------------------
+ * SourcesList: the numbered reference list on the «Источники» slide.
+ * A click on [n] in a Refs footer highlights the cited entry here.
+ * ------------------------------------------------------------------------- */
+.sources-list { column-gap: 1.6em; font-size: 0.58rem; line-height: 1.35; }
+.sources-list .src-item {
+  display: flex;
+  gap: 0.55em;
+  padding: 0.3em 0.45em;
+  margin-bottom: 0.2em;
+  border-radius: 6px;
+  break-inside: avoid;
+  transition: background-color 0.4s, box-shadow 0.4s;
+}
+.sources-list .src-num { font-weight: 700; color: var(--ctf-accent); flex: none; min-width: 2.3em; }
+.sources-list .src-text a {
+  color: inherit;
+  border-bottom: 1px dotted var(--ctf-muted) !important;
+}
+.sources-list .src-text a:hover { color: var(--ctf-accent); }
+.sources-list .src-active {
+  background: var(--ctf-amber-tint);
+  box-shadow: inset 3px 0 0 var(--ctf-amber);
+}
+
+/* ---------------------------------------------------------------------------
+ * t-table: data tables on slides (the default theme leaves markdown tables
+ * unstyled). Wrap the table in <div class="t-table">: full borders, a dark
+ * distinctive header row, zebra striping. Size with text-xs/text-sm on the
+ * wrapper.
+ * ------------------------------------------------------------------------- */
+.t-table table { width: 100%; border-collapse: collapse; line-height: 1.35; }
+.t-table th {
+  background: var(--ctf-dark);
+  color: #fff;
+  font-weight: 600;
+  text-align: left;
+  padding: 0.4em 0.7em;
+  border: 1px solid var(--ctf-dark);
+}
+.t-table td { padding: 0.35em 0.7em; border: 1px solid var(--ctf-line); }
+.t-table tbody tr:nth-child(even) { background: var(--ctf-tint); }
+.t-table code { white-space: nowrap; }
+/* Inline code in the dark header row: the default light chip hid the text. */
+.t-table th code { background: rgba(255, 255, 255, 0.16); color: #fff; }

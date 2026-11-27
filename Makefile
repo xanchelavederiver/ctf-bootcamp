@@ -9,20 +9,24 @@ TASKCTL := $(PYTHON) "$(TASKS)/_tools/taskctl.py"
 
 LECTURE ?=
 TASK ?=
+HOST ?=
+PORT ?=
 
 
-.PHONY: help setup lectures lectures-pdf lectures-pptx lectures-list lecture-dev lecture-new \
+.PHONY: help setup lectures lectures-html lectures-pdf lectures-pptx lectures-list lecture-dev lecture-new \
 	tasks-list tasks-check tasks-verify task-new task-export tasks-export \
 	lecture-up lecture-down lecture-export
 
 help:
-	@echo 'Слайды (Markdown -> public/lectures/*.pdf, *.pptx):'
-	@echo '  make setup                           установить зависимости сборки (npm ci)'
-	@echo '  make lectures [LECTURE=<id>]         PDF и PPTX: все лекции или одна'
-	@echo '  make lectures-pdf | lectures-pptx    только один формат'
+	@echo 'Слайды (Slidev Markdown -> public/lectures/<id>/, *.pdf, *.pptx):'
+	@echo '  make setup                           установить зависимости и Chromium (npm ci)'
+	@echo '  make lectures [LECTURE=<id>]         HTML, PDF и PPTX: все лекции или одна'
+	@echo '  make lectures-html                   размещаемая HTML-версия'
+	@echo '  make lectures-pdf | lectures-pptx    только один формат экспорта'
 	@echo '  make lectures-list                   список лекций'
 	@echo '  make lecture-new LECTURE=<id>        новая лекция из шаблона _template'
 	@echo '  make lecture-dev LECTURE=<id>        предпросмотр в браузере с автообновлением'
+	@echo '    HOST=0.0.0.0 PORT=3031             адрес и порт предпросмотра'
 	@echo ''
 	@echo 'Задания (project/tasks/<категория-или-коллекция>/<задание>):'
 	@echo '  make tasks-list                      список заданий'
@@ -39,9 +43,13 @@ help:
 
 setup:
 	$(NPM) --prefix "$(LECTURES)" ci
+	$(NPM) --prefix "$(LECTURES)" run --silent setup:browser
 
 lectures:
 	$(NPM) --prefix "$(LECTURES)" run --silent build -- $(LECTURE)
+
+lectures-html:
+	$(NPM) --prefix "$(LECTURES)" run --silent build -- --html $(LECTURE)
 
 lectures-pdf:
 	$(NPM) --prefix "$(LECTURES)" run --silent build -- --pdf $(LECTURE)
@@ -53,8 +61,9 @@ lectures-list:
 	@$(NPM) --prefix "$(LECTURES)" run --silent list
 
 lecture-dev:
-	@test -n "$(LECTURE)" || { echo 'Usage: make lecture-dev LECTURE=<id>' >&2; exit 2; }
-	$(NPM) --prefix "$(LECTURES)" run --silent build -- --serve $(LECTURE)
+	@test -n "$(LECTURE)" || { echo 'Usage: make lecture-dev LECTURE=<id> [HOST=<address>] [PORT=<port>]' >&2; exit 2; }
+	$(NPM) --prefix "$(LECTURES)" run --silent build -- --serve $(LECTURE) \
+		$(if $(HOST),--host "$(HOST)") $(if $(PORT),--port "$(PORT)")
 
 lecture-new:
 	@test -n "$(LECTURE)" || { echo 'Usage: make lecture-new LECTURE=<id>, например 01-intro' >&2; exit 2; }
@@ -92,5 +101,5 @@ lecture-down:
 
 lecture-export:
 	@test -n "$(LECTURE)" || { echo 'Usage: make lecture-export LECTURE=<id>' >&2; exit 2; }
-	PDF_NOTES=0 $(NPM) --prefix "$(LECTURES)" run --silent build -- --pdf $(LECTURE)
+	$(NPM) --prefix "$(LECTURES)" run --silent build -- --pdf $(LECTURE)
 	$(TASKCTL) lecture-export $(LECTURE)
