@@ -1,0 +1,6 @@
+$ file capture.pcapng
+capture.pcapng: pcapng capture file - version 1.0
+$ python3 inspect_artifacts.py
+capture.pcapng: 7860 bytes
+Section Header Block: True
+Sections: 1

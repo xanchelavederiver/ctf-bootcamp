@@ -1,0 +1,10 @@
+$ docker compose config --services
+web-portal
+web-portal-proxy
+crypto-oracle
+crypto-oracle-proxy
+pwn-gatekeeper
+$ docker --version
+Docker version 29.10.0, build fdd4b8e
+$ docker compose version
+Docker Compose version v5.8.0

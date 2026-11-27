@@ -1,0 +1,6 @@
+$ python3 inspect_artifacts.py
+capture.pcapng: 7860 bytes
+Section Header Block: True
+Sections: 1
+postcard.png: 5711 bytes, signature=b'\x89PNG\r\n\x1a\n'
+postcard.png: 189 bytes after IEND chunk data marker

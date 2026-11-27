@@ -1,0 +1,5 @@
+$ file backup.tar
+backup.tar: POSIX tar archive
+$ tar -tvf backup.tar
+-rw-r--r-- lighthouse/lighthouse 858 2026-11-01 09:30 encrypt.py
+-rw-r--r-- lighthouse/lighthouse 560 2026-11-01 09:30 report.enc
